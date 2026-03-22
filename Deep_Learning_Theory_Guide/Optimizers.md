@@ -236,7 +236,7 @@ $$\hat{v_t} = \frac{\beta v_{t-1} + (1-\beta)\partial\theta_t}{1-\beta^t}$$
 
 So, instead of using original $v_t$, we scaled it by $(1-\beta^t)$ so that the first few iterations will boost to the average data values. To further visualize, below is a comparison between EMA and bias corrected EMA:
 
-| Gradients                  | EMA                                                 | Bias Corrected EMA                     
+| Gradients                  | EMA                                                 | Bias Corrected EMA                     |
 |:---------------------------|:----------------------------------------------------|:---------------------------------------|
 |                            | $v_0 = 0$                                           |                                        |
 | $\partial\theta_1 = 20$    | $v_1 = 0.9\cdot 0 + (1-0.9)\cdot 20 = 2$            | $v_1=\frac{2}{1-0.9^1} = 20$           |

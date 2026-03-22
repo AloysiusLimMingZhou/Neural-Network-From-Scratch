@@ -115,7 +115,7 @@ F = Multiplication Factor
 `Mult Factor`: 0.95\
 `Base LR`: 0.05
 
-**Epoch 1:**\
+**Epoch 1:**
 ```math
 \begin{aligned}
 &\alpha_1 \\
@@ -124,7 +124,7 @@ F = Multiplication Factor
 \end{aligned}
 ```
 
-**Epoch 2:**\
+**Epoch 2:**
 ```math
 \begin{aligned}
 &\alpha_2 \\
@@ -133,7 +133,7 @@ F = Multiplication Factor
 \end{aligned}
 ```
 
-**Epoch 3:**\
+**Epoch 3:**
 ```math
 \begin{aligned}
 &\alpha_3\\ 
@@ -143,7 +143,7 @@ F = Multiplication Factor
 ```
 ...
 
-**Epoch 10:**\
+**Epoch 10:**
 ```math
 \begin{aligned}
 &\alpha_{10} \\

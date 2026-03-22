@@ -221,11 +221,11 @@ This is because we need to convert the final output values into probability valu
 Final Shapes:
 ```math
 \begin{aligned}
-\text{Matrix Shape } a^{L1}: (60000, 64)}\\
-\text{Matrix Shape } \theta^{L2}: (64, 10)}\\
-\text{Matrix Shape } b^{L2}: (1, 10)}\\
-\text{Matrix Shape } z^{L2}: (60000, 10)}\\
-\text{Matrix Shape } a^{L2}: (60000, 10)}\\
+\text{Matrix Shape } a^{L1}: (60000, 64)\\
+\text{Matrix Shape } \theta^{L2}: (64, 10)\\
+\text{Matrix Shape } b^{L2}: (1, 10)\\
+\text{Matrix Shape } z^{L2}: (60000, 10)\\
+\text{Matrix Shape } a^{L2}: (60000, 10)\\
 \end{aligned}
 ```
 
