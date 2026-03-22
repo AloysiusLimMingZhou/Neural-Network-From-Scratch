@@ -107,15 +107,14 @@ In Neural Network, the most common way to update the model's weights and biases 
 
 To counter this, many advanced optimization techniques are introduced in modern time and our custom model has implemented some of them as below:
 
-```math
-\begin{array}{|c|c|}
-\hline
-\text{Stochastic Gradient Descent(SGD)} & \text{Easy to compute but slow and takes more iterations} \\ \hline
-\text{Stochastic Gradient Descent w Momentum (SGDM)} & \text{Added momentum which increases the model convergence speed and helps reduce the number of iterations} \\ \hline
-\text{Adaptive Momentum Estimation} & \text{Implement both momentum and RMSProp technique which makes it advanced in both reducing significant amount of iterations and smoothen the convergence graph with less fluctuations} \\ \hline
-\text{Adaptive Momentum Estimation w Weight Decay (AdamW)} & \text{Addresses the inefficiency of implementing L2 regularization in loss function, which reduces its effect through chain derivative in backpropagation. Instead, it adds L2 regularization penalty(weight decay) directly during parameters update} \\ \hline
-\end{array}
-```
+
+| Optimizer | Description                                                                                                                                                                                                                                       |
+|:----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **SGD**   | Easy to compute but slow and takes more iterations.                                                                                                                                                                                               |
+| **SGDM**  | Added momentum which increases the model convergence speed and helps reduce the number of iterations.                                                                                                                                             |
+| **Adam**  | Implement both momentum and RMSProp technique which makes it advanced in both reducing significant amount of iterations and smoothen the convergence graph with less fluctuations.                                                                |
+| **AdamW** | Addresses the inefficiency of implementing L2 regularization in loss function, which reduces its effect through chain derivative in backpropagation. Instead, it adds L2 regularization penalty (weight decay) directly during parameters update. |
+
 
 ### 5. Learning Rate Scheduler
 Learning rate scheduler is very important as it helps to adjust the learning rate based on the model training curve steepness. Think of LR Scheduler as a smart break system, when the loss curve is steep, the break will speed up to allow the model to get past through the steep quickly to minimize the loss. Likewise when the loss curve is flat, the break will slow down to allow the model to converge at a stable pace.
