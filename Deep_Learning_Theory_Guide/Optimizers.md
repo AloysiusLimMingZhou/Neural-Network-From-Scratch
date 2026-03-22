@@ -275,6 +275,7 @@ $\epsilon$ = Small constant to prevent division by 0 (i.e. 1e-8)\
 While Adam is arguably the most powerful optimizers in modern deep learning history, there's an inaccuracy hidden within its mechanics, which is L2 Regularization.
 
 The problem is that in L2 Ridge Regularization, the penalty $\lambda\theta^2$ is added into the loss of the NN model, in this case Cross Entropy Loss, and the formula is as below:
+
 $$Loss = \underbrace{-\sum_{i=1}^{n}y_i\cdot log(p_i)}_\text{Cross Entropy Loss} + \underbrace{\frac{lambda}{2}\sum_{i=1}^{n}\theta_i^2}_\text{L2 Ridge Regularization}$$
 
 Where:\
@@ -287,17 +288,13 @@ Thus, AdamW introduces `weight decay`, which is almost an equivalent form as L2 
 weight decay uses the pure cross entropy loss without adding L2 into it, but in the end derivative of the L2 Ridge, $\lambda\theta$, is added during the weights update in the end
 This allows the L2 regularization to be in its pure form during weights update in AdamW. Below is the table comparison of L2 Ridge in Adam and Weight decay in AdamW
 
-```math
-\begin{array}{|c|c|c|}
-\hline
-\text{Feature} & \text{L2 Regularization} & \text{Weight Decay}\\ \hline
-\text{Optimizers} & \text{Adam} & \text{AdamW}\\ \hline
-\text{Where Regularization is Added} & \text{In Loss Function} & \text{During Weight Update}\\ \hline
-\text{Loss Formula} & -\sum_{i=1}^{n}y_i\cdot log(p_i) + \frac{\lambda}{2}\sum_{i=1}^{n}\theta_i^2 & -\sum_{i=1}^{n}y_i\cdot log(p_i)\\ \hline 
-\text{Weights Update} & \theta_t = \theta_{t-1} - \alpha\frac{\hat{v_t}}{\sqrt{\hat{s_t} + \epsilon}} & \theta_t = \theta_{t-1} - \alpha(\frac{\hat{v_t}}{\sqrt{\hat{s_t} + \epsilon}} + \lambda\theta_{t-1})\\ \hline
-& \text{Regularization is weakened due to square root division of gradient weights} & \text{Regularization Strength is preserved as it doesn't go through 2nd moment update and is added separately at the end of weights update}\\ \hline
-\end{array}
-```
+| Feature                       | L2 Regularization                                                             | Weight Decay                                                                                                                         |
+|:------------------------------|:------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------|
+| Optimizers                    | Adam                                                                          | AdamW                                                                                                                                |
+| Where Regularization is Added | In Loss Function                                                              | During Weight Update                                                                                                                 |
+| Loss Formula                  | -\sum_{i=1}^{n}y_i\cdot log(p_i) + \frac{\lambda}{2}\sum_{i=1}^{n}\theta_i^2  | -\sum_{i=1}^{n}y_i\cdot log(p_i)                                                                                                     |
+| Weights Update                | \theta_t = \theta_{t-1} - \alpha\frac{\hat{v_t}}{\sqrt{\hat{s_t} + \epsilon}} | \theta_t = \theta_{t-1} - \alpha(\frac{\hat{v_t}}{\sqrt{\hat{s_t} + \epsilon}} + \lambda\theta_{t-1})                                |
+| Regularization                | Is weakened due to square root division of gradient weights                   | Regularization Strength is preserved as it doesn't go through 2nd moment update and is added separately at the end of weights update |
 
 ## Formula:
 $$v_t = \beta_1 v_{t-1} + (1-\beta_1)\partial\theta_t, \text{First moment (EMA)}$$
