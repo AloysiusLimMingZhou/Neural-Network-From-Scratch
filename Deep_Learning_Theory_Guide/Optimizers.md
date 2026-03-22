@@ -236,18 +236,14 @@ $$\hat{v_t} = \frac{\beta v_{t-1} + (1-\beta)\partial\theta_t}{1-\beta^t}$$
 
 So, instead of using original $v_t$, we scaled it by $(1-\beta^t)$ so that the first few iterations will boost to the average data values. To further visualize, below is a comparison between EMA and bias corrected EMA:
 
-```math
-\begin{array}{|c|c|c|}
-\hline
-\text{Gradients} & \text{EMA} & \text{Bias Corrected EMA} \\ \hline
-& v_0 = 0 \\ \hline
-\partial\theta_1 = 20 & v_1 = 0.9\cdot 0 + (1-0.9)\cdot 20 = 2 & v_1=\frac{2}{1-0.9^1} = 20\\ \hline
-\partial\theta_2 = 24 & v_2 = 0.9\cdot 2 + (1-0.9)\cdot 24 = 4.2 & v_2=\frac{4.2}{1-0.9^2} = 22.11\\ \hline
-\partial\theta_3 = 19 & v_3 = 0.9\cdot 4.2 + (1-0.9)\cdot 19 = 5.68 & v_3=\frac{5.68}{1-0.9^3} = 20.96\\ \hline
-... & ... & ...\\ \hline
-\partial\theta_{10} = 25 & v_{10} = 0.9\cdot 13.23 + (1-0.9)\cdot 25 = 14.41 & v_1=\frac{14.41}{1-0.9^{10}} = 22.12\\ \hline
-\end{array}
-```
+| Gradients                  | EMA                                                 | Bias Corrected EMA                     
+|:---------------------------|:----------------------------------------------------|:---------------------------------------|
+|                            | $v_0 = 0$                                           |                                        |
+| $\partial\theta_1 = 20$    | $v_1 = 0.9\cdot 0 + (1-0.9)\cdot 20 = 2$            | $v_1=\frac{2}{1-0.9^1} = 20$           |
+| $\partial\theta_2 = 24$    | $v_2 = 0.9\cdot 2 + (1-0.9)\cdot 24 = 4.2$          | $v_2=\frac{4.2}{1-0.9^2} = 22.11$      |
+| $\partial\theta_3 = 19$    | $v_3 = 0.9\cdot 4.2 + (1-0.9)\cdot 19 = 5.68$       | $v_3=\frac{5.68}{1-0.9^3} = 20.96$     |
+| ...                        | ...                                                 | ...                                    |
+| $\partial\theta_{10} = 25$ | $v_{10} = 0.9\cdot 13.23 + (1-0.9)\cdot 25 = 14.41$ | $v_1=\frac{14.41}{1-0.9^{10}} = 22.12$ |
 
 Thus, instead of starting slowly at single digits due to $v_0$ outlier, Bias Corrected EMA is able to scale the average gradients to start from 20 directly.
 
