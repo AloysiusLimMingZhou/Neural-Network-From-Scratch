@@ -112,13 +112,20 @@ Thus, by using this logic, we can do some comparison to see how much past gradie
 $$\beta^t = \beta^{\frac{1}{1-\beta}}$$
 $$t = \frac{1}{1-\beta}$$
 
-$$
-\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-\beta & 0.5 & 0.6 & 0.7 & 0.8 & 0.85 & 0.9 & 0.95 & 0.96 & 0.97 & 0.98 & 0.99 \\ \hline
-t = \frac{1}{1 - \beta} & 2 & 2.5 & 3.3 & 5 & 6.7 & 10 & 20 & 25 & 33.3 & 50 & 100 \\ \hline
-\end{array}
-$$
+| $\beta$ Value | Time Window ($t = \frac{1}{1 - \beta}$) |
+|:--------------|:----------------------------------------|
+| 0.5           | 2                                       |
+| 0.6           | 2.5                                     |
+| 0.7           | 3.3                                     |
+| 0.8           | 5                                       |
+| 0.85          | 6.7                                     |
+| 0.9           | 10                                      |
+| 0.95          | 20                                      |
+| 0.96          | 25                                      |
+| 0.97          | 33.3                                    |
+| 0.98          | 50                                      |
+| 0.99          | 100                                     |
+
 As shown on table above, when our $\beta$ = 0.9, it will average the past 10 gradient effectively, while $\beta$ = 0.99 will average past 100 gradient values. Thus, the default recommended values for $\beta$ is 0.9 or 0.99
 
 
