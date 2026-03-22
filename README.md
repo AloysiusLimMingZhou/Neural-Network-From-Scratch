@@ -85,19 +85,21 @@ Essentially, since each layers moving forward takes the values of the previous l
 Thus, we would need to find out how much change we need to make on weights and biases across all layers since they're tied together, and to do so we would need chain rule to find the change of previous layers weight and bias towards the newer layers.
 
 ```math
-        ReLU'(x) = \text{1 if x > 0 else 0}
-        
-        dz3 = \hat_{y} - y  # (60000, 10)
-        dw3 = \frac{1}{n} * a2^T\cdot dz3 + \lambda * W3  # (64, 10)
-        db3 = \frac{1}{n} * dz3  # (1, 10)
-
-        dz2 = dz3\cdot W3^T * ReLU'(z2)  # (60000, 64)
-        dw2 = \frac{1}{n} * a1.T\cdot dz2) + \lambda * W2  # (128, 64)
-        db2 = \frac{1}{n} * dz2  # (1, 64)
-
-        dz1 = dz2\cdot W2.T * ReLU'(z1)  # (60000, 128)
-        dw1 = \frac{1}{n} * X.T\cdot dz1 + \lambda * W1  # (784, 128)
-        db1 = \frac{1}{n} * dz1  # (1, 128)
+\begin{aligned}
+    \text{ReLU}'(x) &= \begin{cases} 1 & \text{if } x > 0 \\ 0 & \text{else} \end{cases} \\
+    \\
+    dz_3 &= \hat{y} - y && \text{(60000, 10)} \\
+    dw_3 &= \frac{1}{n} a_2^\top \cdot dz_3 + \lambda W_3 && \text{(64, 10)} \\
+    db_3 &= \frac{1}{n} \sum dz_3 && \text{(1, 10)} \\
+    \\
+    dz_2 &= (dz_3 \cdot W_3^\top) \odot \text{ReLU}'(z_2) && \text{(60000, 64)} \\
+    dw_2 &= \frac{1}{n} a_1^\top \cdot dz_2 + \lambda W_2 && \text{(128, 64)} \\
+    db_2 &= \frac{1}{n} \sum dz_2 && \text{(1, 64)} \\
+    \\
+    dz_1 &= (dz_2 \cdot W_2^\top) \odot \text{ReLU}'(z_1) && \text{(60000, 128)} \\
+    dw_1 &= \frac{1}{n} X^\top \cdot dz_1 + \lambda W_1 && \text{(784, 128)} \\
+    db_1 &= \frac{1}{n} \sum dz_1 && \text{(1, 128)}
+\end{aligned}
 ```
 
 ### 4. Optimizers
@@ -108,10 +110,10 @@ To counter this, many advanced optimization techniques are introduced in modern 
 ```math
 \begin{array}{|c|c|}
 \hline
-\text{Stochastic Gradient Descent(SGD)} & \text{Easy to compute but slow and takes more iterations}
-\text{Stochastic Gradient Descent w Momentum (SGDM)} & \text{Added momentum which increases the model convergence speed and helps reduce the number of iterations}
-\text{Adaptive Momentum Estimation} & \text{Implement both momentum and RMSProp technique which makes it advanced in both reducing significant amount of iterations and smoothen the convergence graph with less fluctuations}
-\text{Adaptive Momentum Estimation w Weight Decay (AdamW)} & \text{Addresses the inefficiency of implementing L2 regularization in loss function, which reduces its effect through chain derivative in backpropagation. Instead, it adds L2 regularization penalty(weight decay) directly during parameters update}
+\text{Stochastic Gradient Descent(SGD)} & \text{Easy to compute but slow and takes more iterations} \\ \hline
+\text{Stochastic Gradient Descent w Momentum (SGDM)} & \text{Added momentum which increases the model convergence speed and helps reduce the number of iterations} \\ \hline
+\text{Adaptive Momentum Estimation} & \text{Implement both momentum and RMSProp technique which makes it advanced in both reducing significant amount of iterations and smoothen the convergence graph with less fluctuations} \\ \hline
+\text{Adaptive Momentum Estimation w Weight Decay (AdamW)} & \text{Addresses the inefficiency of implementing L2 regularization in loss function, which reduces its effect through chain derivative in backpropagation. Instead, it adds L2 regularization penalty(weight decay) directly during parameters update} \\ \hline
 \end{array}
 ```
 
