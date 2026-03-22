@@ -64,9 +64,9 @@ If you recall what you have learnt in linear regression, we will basically be do
 ```math
 \begin{aligned}
 z^{input} = X\theta^{input} + b^{input},\\
-\text{Matrix Shape X: (60000, 784)}\\
-\text{Matrix Shape $\theta^{input}$: (784, 128)}\\
-\text{Matrix Shape $b^{input}$: (1, 128)}
+\text{Matrix Shape X:} (60000, 784)\\
+\text{Matrix Shape } \theta^{input}: (784, 128)\\
+\text{Matrix Shape } b^{input}: (1, 128)
 \end{aligned}
 ```
 
@@ -112,11 +112,11 @@ Graph:
 Final Shapes:\
 ```math
 \begin{aligned}
-\text{Matrix Shape X: (60000, 784)}\\
-\text{Matrix Shape $\theta^{input}$: (784, 128)}\\
-\text{Matrix Shape $b^{input}$: (1, 128)}\\
-\text{Matrix Shape $z^{input}$: (60000, 128)}\\
-\text{Matrix Shape $a^{input}$: (60000, 128)}
+\text{Matrix Shape X: } (60000, 784)\\
+\text{Matrix Shape } \theta^{input}: (784, 128)\\
+\text{Matrix Shape } b^{input}: (1, 128)\\
+\text{Matrix Shape } z^{input}: (60000, 128)\\
+\text{Matrix Shape } a^{input}: (60000, 128)
 \end{aligned}
 ```
 
@@ -147,11 +147,11 @@ Similar to the input layer, we will be passing the linear function results from 
 Final Shapes:
 ```math
 \begin{aligned}
-\text{Matrix Shape $a^{input}$: (60000, 128)}\\
-\text{Matrix Shape $\theta^{L1}$: (128, 64)}\\
-\text{Matrix Shape $b^{L1}$: (1, 64)}\\
-\text{Matrix Shape $z^{L1}$: (60000, 64)}\\
-\text{Matrix Shape $a^{L1}$: (60000, 64)}\\
+\text{Matrix Shape } a^{input}: (60000, 128)\\
+\text{Matrix Shape } \theta^{L1}: (128, 64)\\
+\text{Matrix Shape } b^{L1}: (1, 64)\\
+\text{Matrix Shape } z^{L1}: (60000, 64)\\
+\text{Matrix Shape } a^{L1}: (60000, 64)\\
 \end{aligned}
 ```
 
@@ -333,7 +333,7 @@ Below is the derivation of finding the gradient for each weight and bias at each
 &= (a^{L1})^T\cdot (a^{L2} - y), \text{ Shape: (64, 10)} 
 \end{flalign*}
 ```
-\
+
 ```math
 \begin{flalign*}
 &\frac{\partial L}{\partial b^{L2}}&\\
@@ -355,7 +355,7 @@ The derivative with respect to bias, $\frac{\partial z^{L2}}{\partial b^{L2}}$ i
 &= (a^{input})^T\cdot \frac{\partial L}{\partial z^{L1}}, \text{ Shape: (128, 64)}
 \end{flalign*}
 ```
-\
+
 ```math
 \begin{flalign*}
 &\frac{\partial L}{\partial b^{L1}}&\\
@@ -378,7 +378,7 @@ The derivative with respect to bias, $\frac{\partial z^{L2}}{\partial b^{L2}}$ i
 &= X^T\cdot \frac{\partial L}{\partial z^{input}}, \text{ Shape: (784, 128)}
 \end{flalign*}
 ```
-\
+
 ```math
 \begin{flalign*}
 &\frac{\partial L}{\partial b^{input}}&\\
