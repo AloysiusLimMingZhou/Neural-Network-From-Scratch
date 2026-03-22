@@ -120,4 +120,4 @@ Learning rate scheduler is very important as it helps to adjust the learning rat
 
 Due to complexity, our custom Neural Network model only implements the most basic constant LR scheduler, which gradually decreases the LR value over higher epochs to enable the model to be more stable when it converges at the end without overshooting the global minimum.
 
-**For more details about Neural Network structure, I highly recommend to read the deep learning tips and tricks guide in the "Neural Network Guide" folder**
+**For more details about Neural Network structure, I highly recommend to read the deep learning tips and tricks guide in the "Deep Learning Theory Guide" folder**

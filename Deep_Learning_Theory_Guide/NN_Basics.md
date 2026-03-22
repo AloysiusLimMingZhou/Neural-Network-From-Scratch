@@ -1,7 +1,7 @@
 # Neural Network in a nutshell
 To explain in detail about how neural network learns and act similar to an artificial human brain, we will be using MNIST dataset (Number image from 0 to 9) as an example:
 
-![Neural Network Architecture](NN_Image/NN_Visualize_Image.png)
+![Neural Network Architecture](../NN_Image/NN_Visualize_Image.png)
 <p style="text-align: center;">2 layer Neural Network Architecture</p>
 
 Let's break down the Neural Network Architecture into the 4 different layers:
@@ -9,7 +9,7 @@ Let's break down the Neural Network Architecture into the 4 different layers:
 ## 1. Input Layer
 This layer act as the data layer where we'll be feeding the data of a number image into the AI Neural Network model
 
-![MNIST Dataset Sample](NN_Image/MNIST_Sample.png)
+![MNIST Dataset Sample](../NN_Image/MNIST_Sample.png)
 <p style="text-align: center;">Sample of a MNIST Dataset</p>
 
 So we'll be using a dataset which is called MNIST. It is a famous dataset that consists of 28x28 pixels of number images from 0 to 9. The structure is as below:
@@ -87,19 +87,19 @@ a) ReLU (Rectified Linear Units): Transform all negative values into 0, while ke
 `Formula:` $a^{input} = max(0, z^{input})$
 
 Graph:
-![ReLU Graph](NN_Image/ReLU.png)
+![ReLU Graph](../NN_Image/ReLU.png)
 
 b) Sigmoid: Converts all input value into a range of 0 and 1\
 `Formula`: $a^{input} = \frac{1}{1+e^{-z^{input}}}$
 
 Graph:
-![Sigmoid Graph](NN_Image/Sigmoid.png)
+![Sigmoid Graph](../NN_Image/Sigmoid.png)
 
 c) Tanh: Converts all input value into a range of -1 and 1\
 `Formula:` $a^{input} = tanh(z^{input})$
 
 Graph:
-![Tanh Graph](NN_Image/Tanh.png)
+![Tanh Graph](../NN_Image/Tanh.png)
 
 **Tips:** You may choose to test with different activation functions and see the results, for simplicity and popular choice we'll be using ReLU for this entire documentation.
 

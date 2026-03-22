@@ -7,7 +7,7 @@
 - **Note:** If the dropout rate is too high (i.e. too many neurons are dropped), the model will be too simple to learn the underlying patterns, which results in underfitting. 
 - Thus, it is important to find the balance between high and low dropout rate to ensure the model is best fitted.
 
-![Dropout Image Comparison from original paper](NN_Image/Dropout_Image.png)
+![Dropout Image Comparison from original paper](../NN_Image/Dropout_Image.png)
 <p style="text-align: center;">Image of dropout mechanism in a neural network shown in original paper by Srivastava et al.</p>
 
 # 2. Full Batch vs Stochastic vs Mini Batch Gradient Descent
